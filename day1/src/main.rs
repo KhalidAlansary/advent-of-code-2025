@@ -5,15 +5,18 @@ fn main() {
     let mut position = 50;
     let mut password = 0;
     for line in input.lines() {
-        let mut rotation = line[1..].parse::<i32>().unwrap();
+        let distance = line[1..].parse::<i32>().unwrap();
+        password += distance / 100;
+        let mut rotation = distance % 100;
         if line.starts_with('L') {
             rotation = -rotation;
         }
 
-        position = (position + rotation).rem_euclid(100);
-        if position == 0 {
+        position += rotation;
+        if (position <= 0 || position >= 100) && (position != rotation) {
             password += 1;
         }
+        position = position.rem_euclid(100);
     }
     println!("Password is {password}. Christmas is saved :)");
 }
